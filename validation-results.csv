@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"T08 (reset=0,enable=1,a=1,b=1): y=1 after 1.0 ns; all 16 vectors match expected_output",16/16 vectors matched; T08 y=1,PASS,sim/sim_log.txt (NORMAL rows); data/working-output.csv; docs/waveform.png
+T02,Missing or empty input,"input_b missing (driven X) with reset=0,enable=1,a=1: output must NOT be silently set to 0/1; expected y=x (unknown)",y=x,PASS,"sim/sim_log.txt row MISSING,M01"
+T03,Constraint violation,Constraint: inputs stable >= 1.0 ns before sampling. Sampling 0.5 ns after b rises: y=1 not yet valid (stale 0 expected); after settling y=1,at +0.5 ns y=0 (stale); after settle y=1,PASS,"sim/sim_log.txt rows VIOLATION,V01 and V01b; docs/waveform.png"
